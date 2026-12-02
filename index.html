@@ -732,6 +732,26 @@ h1, h2, h3, p { margin: 0; }
       transform: translateY(-3px);
       border-color: #D71921;
     }
+    /* Precision-Scaled 3D MacBook Pro 14" Silver (312.6 x 221.2 x 15.5 mm -> 128 x 90 x 4.5px base / 1.8px lid) */
+    /* Mini WebGL 3D MacBook Pro 14" Silver (Real Apple Dimensions: 312.6 x 221.2 x 15.5 mm) */
+    .mini-mac-stage {
+      width: 196px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      pointer-events: none;
+      user-select: none;
+      position: relative;
+    }
+    .mini-mac-canvas {
+      width: 196px;
+      height: 136px;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1114,8 +1134,16 @@ h1, h2, h3, p { margin: 0; }
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-7 space-y-6">
             <div class="space-y-4">
-              <h1 class="font-dot text-4xl sm:text-5xl tracking-wide uppercase mb-3">Ben Cappel</h1>
-              <p class="text-sm sm:text-base text-secondary leading-relaxed">I am a student at <strong class="text-current">Pennsylvania State University (University Park)</strong> majoring in <strong class="text-current">Human-Centered Design and Development</strong>, and I plan to graduate in May 2029. I am originally from Williamsport, PA and graduated from Loyalsock Township Area High School in 2025 with a 3.7 GPA in the Honors Program of Study. Most of what I work on right now is UX and UI design, building interactive prototypes in Figma, and doing user research to figure out how to make apps and websites easier to use. I am also a member of the <strong class="text-current">Penn State UX Design Club</strong>, where I go to design meetings and work with other students on user centered design projects.</p>
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h1 class="font-dot text-4xl sm:text-5xl tracking-wide uppercase">Ben Cappel</h1>
+                  <p class="font-mono text-xs text-secondary mt-1.5">HCDD @ PENN STATE · WILLIAMSPORT, PA</p>
+                </div>
+                <div class="mini-mac-stage" id="mini-mac-stage" aria-hidden="true">
+                  <canvas class="mini-mac-canvas" id="mini-mac-canvas" width="392" height="272"></canvas>
+                </div>
+              </div>
+              <p class="text-sm sm:text-base text-secondary leading-relaxed">I am a student at <strong class="text-current">Pennsylvania State University (University Park)</strong> majoring in <strong class="text-current">Human-Centered Design and Development</strong>, and I plan to graduate in May 2029. I am originally from Williamsport, PA and graduated from Loyalsock Township Area High School in 2025. Most of what I work on right now is UX and UI design, building interactive prototypes in Figma, and doing user research to figure out how to make apps and websites easier to use. I am also a member of the <strong class="text-current">Penn State UX Design Club</strong>, where I go to design meetings and work with other students on user centered design projects.</p>
               <p class="text-sm sm:text-base text-secondary leading-relaxed">A big part of who I am comes from music and being part of a team. In high school, I spent <strong class="text-current">five years in marching band</strong> as the lead tenor saxophone player, section leader, and <strong class="text-current">Band Captain</strong>, and our group was a 2023 silver medal finalist. I also played in <strong class="text-current">Jazz Band</strong> for seven years as the tenor section leader and in the <strong class="text-current">Symphonic Wind Ensemble</strong> for four years as lead tenor. Doing all of that taught me how to stay organized, work with a lot of different people, and lead a group when it matters.</p>
               <p class="text-sm sm:text-base text-secondary leading-relaxed">Outside of school and music, I like staying involved and helping people out. I worked as a <strong class="text-current">Sales Associate at Kohl's</strong> in Williamsport from August 2024 to December 2025, where I helped shoppers, ran the registers, kept displays stocked, and worked with my coworkers to hit store goals. I also volunteered at <strong class="text-current">St. Boniface Catholic Church</strong> as a Sacristan and spent three years as an Assistant Sunday School teacher helping teach weekly classes and mentoring younger students. Along the way, I was picked by my high school teachers for the <strong class="text-current">Pennsylvania College of Technology Youth Leadership Program</strong> and received the <strong class="text-current">Construct Change Award</strong>, <strong class="text-current">Silver Cord Volunteer Recognition</strong>, and the <strong class="text-current">Diocese of Scranton Bishop Youth Award</strong>.</p>
               <p class="text-sm sm:text-base text-secondary leading-relaxed">In my free time, I really enjoy tech, video editing in Final Cut Pro, and messing around with new apps and design tools. I am always looking to learn new things and get better at designing products that actually make sense for the people using them.</p>
@@ -1155,7 +1183,7 @@ h1, h2, h3, p { margin: 0; }
                 
               </div>
               <div class="flex items-center gap-4">
-                <div id="ben-portrait-viewport" class="w-24 h-28 rounded-2xl border border-dashed border-zinc-500/60 bg-zinc-900 flex-shrink-0 overflow-hidden relative"></div>
+                <div id="ben-portrait-viewport" class="rounded-2xl border border-dashed border-zinc-500/60 bg-zinc-900 flex-shrink-0 overflow-hidden relative" style="width:144px; height:172px;"></div>
                 <div class="space-y-1">
                   <p class="font-dot text-xl tracking-wide">Ben Cappel</p>
                   <p class="font-mono text-[11px] text-secondary">B.S. HCDD Undergraduate</p>
@@ -2465,6 +2493,733 @@ h1, h2, h3, p { margin: 0; }
     });
 
     setMode('big');
+  })();
+  // ================= MINI WEBGL 3D MACBOOK PRO 14" SILVER (PURE SMOOTH SPIN) =================
+  (function initMiniMacWebGL() {
+    var canvas = document.getElementById('mini-mac-canvas');
+    if (!canvas) return;
+    var gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
+    if (!gl) return;
+
+    // High-DPI Retina backing store
+    var dpr = Math.min(window.devicePixelRatio || 2, 2);
+    var cssW = 196, cssH = 136;
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+
+    // Shaders: Blinn-Phong metallic aluminum + optional texture map
+    var vsSrc = [
+      'attribute vec3 aPos;',
+      'attribute vec3 aNorm;',
+      'attribute vec2 aUV;',
+      'uniform mat4 uMVP;',
+      'uniform mat4 uModel;',
+      'uniform mat3 uNormMat;',
+      'varying vec3 vNorm;',
+      'varying vec3 vWorldPos;',
+      'varying vec2 vUV;',
+      'void main() {',
+      '  vec4 wp = uModel * vec4(aPos, 1.0);',
+      '  vWorldPos = wp.xyz;',
+      '  vNorm = normalize(uNormMat * aNorm);',
+      '  vUV = aUV;',
+      '  gl_Position = uMVP * vec4(aPos, 1.0);',
+      '}'
+    ].join('\n');
+
+    var fsSrc = [
+      'precision mediump float;',
+      'varying vec3 vNorm;',
+      'varying vec3 vWorldPos;',
+      'varying vec2 vUV;',
+      'uniform vec3 uColor;',
+      'uniform float uUseTex;',
+      'uniform sampler2D uTex;',
+      'uniform float uMetal;',
+      'uniform float uEmissive;',
+      'uniform vec3 uCamPos;',
+      'void main() {',
+      '  vec3 baseCol = uUseTex > 0.5 ? texture2D(uTex, vUV).rgb : uColor;',
+      '  vec3 N = normalize(vNorm);',
+      '  vec3 V = normalize(uCamPos - vWorldPos);',
+      '  // 3-point Apple studio lighting',
+      '  vec3 L1 = normalize(vec3(2.8, 4.2, 3.6));',
+      '  vec3 L2 = normalize(vec3(-3.5, 2.2, 1.8));',
+      '  vec3 L3 = normalize(vec3(0.4, 2.6, -4.0));',
+      '  float d1 = max(dot(N, L1), 0.0);',
+      '  float d2 = max(dot(N, L2), 0.0);',
+      '  float d3 = max(dot(N, L3), 0.0);',
+      '  float hemi = 0.5 + 0.5 * N.y;',
+      '  vec3 ambient = mix(vec3(0.28, 0.29, 0.32), vec3(0.56, 0.58, 0.62), hemi);',
+      '  vec3 diff = ambient + d1 * vec3(0.55, 0.56, 0.58) + d2 * vec3(0.24, 0.26, 0.30) + d3 * vec3(0.26, 0.27, 0.30);',
+      '  vec3 H1 = normalize(L1 + V);',
+      '  vec3 H3 = normalize(L3 + V);',
+      '  float spec = pow(max(dot(N, H1), 0.0), 42.0) * 0.45 + pow(max(dot(N, H3), 0.0), 28.0) * 0.22;',
+      '  vec3 lit = baseCol * diff + vec3(1.0) * spec * uMetal;',
+      '  vec3 finalCol = mix(lit, baseCol, uEmissive);',
+      '  gl_FragColor = vec4(finalCol, 1.0);',
+      '}'
+    ].join('\n');
+
+    function compile(type, src) {
+      var sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return sh;
+    }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    var locPos = gl.getAttribLocation(prog, 'aPos');
+    var locNorm = gl.getAttribLocation(prog, 'aNorm');
+    var locUV = gl.getAttribLocation(prog, 'aUV');
+    var uMVP = gl.getUniformLocation(prog, 'uMVP');
+    var uModel = gl.getUniformLocation(prog, 'uModel');
+    var uNormMat = gl.getUniformLocation(prog, 'uNormMat');
+    var uColor = gl.getUniformLocation(prog, 'uColor');
+    var uUseTex = gl.getUniformLocation(prog, 'uUseTex');
+    var uTex = gl.getUniformLocation(prog, 'uTex');
+    var uMetal = gl.getUniformLocation(prog, 'uMetal');
+    var uEmissive = gl.getUniformLocation(prog, 'uEmissive');
+    var uCamPos = gl.getUniformLocation(prog, 'uCamPos');
+
+    // Minimal 4x4 matrix math (column-major)
+    function m4Id() { return [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]; }
+    function m4Mul(a, b) {
+      var o = new Array(16);
+      for (var c = 0; c < 4; c++) {
+        for (var r = 0; r < 4; r++) {
+          o[c*4+r] = a[0*4+r]*b[c*4+0] + a[1*4+r]*b[c*4+1] + a[2*4+r]*b[c*4+2] + a[3*4+r]*b[c*4+3];
+        }
+      }
+      return o;
+    }
+    function m4Trans(x, y, z) { return [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]; }
+    function m4RotX(rad) {
+      var c = Math.cos(rad), s = Math.sin(rad);
+      return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1];
+    }
+    function m4RotY(rad) {
+      var c = Math.cos(rad), s = Math.sin(rad);
+      return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1];
+    }
+    function m4Persp(fovDeg, aspect, near, far) {
+      var f = 1.0 / Math.tan(fovDeg * Math.PI / 360);
+      var nf = 1 / (near - far);
+      return [f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0];
+    }
+    function m4LookAt(eye, target, up) {
+      var zx = eye[0]-target[0], zy = eye[1]-target[1], zz = eye[2]-target[2];
+      var zl = Math.hypot(zx, zy, zz); zx/=zl; zy/=zl; zz/=zl;
+      var xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+      var xl = Math.hypot(xx, xy, xz); xx/=xl; xy/=xl; xz/=xl;
+      var yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+      return [
+        xx, yx, zx, 0,
+        xy, yy, zy, 0,
+        xz, yz, zz, 0,
+        -(xx*eye[0]+xy*eye[1]+xz*eye[2]),
+        -(yx*eye[0]+yy*eye[1]+yz*eye[2]),
+        -(zx*eye[0]+zy*eye[1]+zz*eye[2]),
+        1
+      ];
+    }
+    function m3NormalFromM4(m) {
+      // Upper-left 3x3 is pure rotation for rigid transforms
+      return [m[0],m[1],m[2], m[4],m[5],m[6], m[8],m[9],m[10]];
+    }
+
+    // Geometry builders -> { vbo, nbo, tbo, ibo, count }
+    function createMesh(pos, norm, uv, idx) {
+      var vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+      var nbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nbo); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(norm), gl.STATIC_DRAW);
+      var tbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tbo); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
+      var ibo = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+      return { vbo: vbo, nbo: nbo, tbo: tbo, ibo: ibo, count: idx.length };
+    }
+
+    // Rounded-rectangle extruded slab in XZ plane (y from y0 to y1) with optional bottom inward taper
+    function buildRoundedSlab(w, d, y0, y1, radius, segs, bottomInset) {
+      var hw = w * 0.5, hd = d * 0.5;
+      var r = Math.min(radius, hw - 0.01, hd - 0.01);
+      var ring = [];
+      var corners = [
+        { cx: hw - r, cz: hd - r, a0: 0, a1: Math.PI * 0.5 },
+        { cx: -hw + r, cz: hd - r, a0: Math.PI * 0.5, a1: Math.PI },
+        { cx: -hw + r, cz: -hd + r, a0: Math.PI, a1: Math.PI * 1.5 },
+        { cx: hw - r, cz: -hd + r, a0: Math.PI * 1.5, a1: Math.PI * 2 }
+      ];
+      for (var c = 0; c < 4; c++) {
+        var co = corners[c];
+        for (var s = 0; s <= segs; s++) {
+          var a = co.a0 + (co.a1 - co.a0) * (s / segs);
+          var nx = Math.cos(a), nz = Math.sin(a);
+          ring.push({ x: co.cx + nx * r, z: co.cz + nz * r, nx: nx, nz: nz });
+        }
+      }
+      var pos = [], norm = [], uv = [], idx = [];
+      var n = ring.length;
+
+      // Side walls: 2 vertical bands if bottomInset > 0 (authentic MacBook Pro 14" flat side + curved bottom undercut)
+      var yMid = bottomInset > 0 ? (y0 + (y1 - y0) * 0.34) : y0;
+      function pushSideBand(ya, yb, insetA, insetB) {
+        var base = pos.length / 3;
+        for (var i = 0; i < n; i++) {
+          var p = ring[i];
+          var xa = p.x - p.nx * insetA, za = p.z - p.nz * insetA;
+          var xb = p.x - p.nx * insetB, zb = p.z - p.nz * insetB;
+          var dy = yb - ya, din = insetA - insetB;
+          var ny = -din, nr = dy;
+          var nl = Math.hypot(nr, ny) || 1;
+          var nnx = p.nx * (nr / nl), nny = ny / nl, nnz = p.nz * (nr / nl);
+          pos.push(xa, ya, za, xb, yb, zb);
+          norm.push(nnx, nny, nnz, nnx, nny, nnz);
+          uv.push(i / n, 0, i / n, 1);
+        }
+        for (var i = 0; i < n; i++) {
+          var j = (i + 1) % n;
+          var a = base + i * 2, b = base + j * 2;
+          idx.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+      }
+      if (bottomInset > 0) {
+        pushSideBand(y0, yMid, bottomInset, 0);
+        pushSideBand(yMid, y1, 0, 0);
+      } else {
+        pushSideBand(y0, y1, 0, 0);
+      }
+
+      // Top cap (y = y1, normal +Y)
+      var topCenter = pos.length / 3;
+      pos.push(0, y1, 0); norm.push(0, 1, 0); uv.push(0.5, 0.5);
+      for (var i = 0; i < n; i++) {
+        var p = ring[i];
+        pos.push(p.x, y1, p.z);
+        norm.push(0, 1, 0);
+        uv.push((p.x + hw) / w, (p.z + hd) / d);
+      }
+      for (var i = 0; i < n; i++) {
+        var j = (i + 1) % n;
+        idx.push(topCenter, topCenter + 1 + j, topCenter + 1 + i);
+      }
+
+      // Bottom cap (y = y0, normal -Y)
+      var botCenter = pos.length / 3;
+      pos.push(0, y0, 0); norm.push(0, -1, 0); uv.push(0.5, 0.5);
+      for (var i = 0; i < n; i++) {
+        var p = ring[i];
+        var bx = p.x - p.nx * bottomInset, bz = p.z - p.nz * bottomInset;
+        pos.push(bx, y0, bz);
+        norm.push(0, -1, 0);
+        uv.push((bx + hw) / w, (bz + hd) / d);
+      }
+      for (var i = 0; i < n; i++) {
+        var j = (i + 1) % n;
+        idx.push(botCenter, botCenter + 1 + i, botCenter + 1 + j);
+      }
+
+      return createMesh(pos, norm, uv, idx);
+    }
+
+    // Simple box centered at (cx, cy, cz) with size (sx, sy, sz)
+    function buildBox(cx, cy, cz, sx, sy, sz) {
+      var hx = sx * 0.5, hy = sy * 0.5, hz = sz * 0.5;
+      var faces = [
+        { n:[0,0,1],  v:[[-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]] },
+        { n:[0,0,-1], v:[[hx,-hy,-hz],[-hx,-hy,-hz],[-hx,hy,-hz],[hx,hy,-hz]] },
+        { n:[0,1,0],  v:[[-hx,hy,hz],[hx,hy,hz],[hx,hy,-hz],[-hx,hy,-hz]] },
+        { n:[0,-1,0], v:[[-hx,-hy,-hz],[hx,-hy,-hz],[hx,-hy,hz],[-hx,-hy,hz]] },
+        { n:[1,0,0],  v:[[hx,-hy,hz],[hx,-hy,-hz],[hx,hy,-hz],[hx,hy,hz]] },
+        { n:[-1,0,0], v:[[-hx,-hy,-hz],[-hx,-hy,hz],[-hx,hy,hz],[-hx,hy,-hz]] }
+      ];
+      var pos = [], norm = [], uv = [], idx = [];
+      for (var f = 0; f < 6; f++) {
+        var fc = faces[f], base = pos.length / 3;
+        for (var k = 0; k < 4; k++) {
+          pos.push(cx + fc.v[k][0], cy + fc.v[k][1], cz + fc.v[k][2]);
+          norm.push(fc.n[0], fc.n[1], fc.n[2]);
+        }
+        uv.push(0,1, 1,1, 1,0, 0,0);
+        idx.push(base, base+1, base+2, base, base+2, base+3);
+      }
+      return createMesh(pos, norm, uv, idx);
+    }
+
+    // Textured quad in XZ plane (for keyboard deck) or XY plane (for screen & lid back)
+    function buildQuadXZ(w, d, y) {
+      var hw = w * 0.5, hd = d * 0.5;
+      var pos = [-hw,y,-hd, hw,y,-hd, hw,y,hd, -hw,y,hd];
+      var norm = [0,1,0, 0,1,0, 0,1,0, 0,1,0];
+      var uv = [0,0, 1,0, 1,1, 0,1];
+      return createMesh(pos, norm, uv, [0,2,1, 0,3,2]);
+    }
+    function buildQuadXY(w, h, yCenter, z, flipBack) {
+      var hw = w * 0.5, hh = h * 0.5;
+      if (!flipBack) {
+        var pos = [-hw,yCenter-hh,z, hw,yCenter-hh,z, hw,yCenter+hh,z, -hw,yCenter+hh,z];
+        var norm = [0,0,1, 0,0,1, 0,0,1, 0,0,1];
+        var uv = [0,1, 1,1, 1,0, 0,0];
+        return createMesh(pos, norm, uv, [0,1,2, 0,2,3]);
+      } else {
+        var pos = [hw,yCenter-hh,z, -hw,yCenter-hh,z, -hw,yCenter+hh,z, hw,yCenter+hh,z];
+        var norm = [0,0,-1, 0,0,-1, 0,0,-1, 0,0,-1];
+        var uv = [0,1, 1,1, 1,0, 0,0];
+        return createMesh(pos, norm, uv, [0,1,2, 0,2,3]);
+      }
+    }
+
+    // Rounded-rectangle lid in XY plane (y from 0 to h, z from -thick/2 to +thick/2)
+    function buildRoundedLid(w, h, thick, radius, segs) {
+      var hw = w * 0.5, hz = thick * 0.5;
+      var r = Math.min(radius, hw - 0.01, h * 0.4);
+      var ring = [];
+      // Bottom corners slightly tighter (0.03), top corners full MacBook radius
+      var rb = 0.03;
+      var corners = [
+        { cx: hw - r, cy: h - r, r: r, a0: 0, a1: Math.PI * 0.5 },
+        { cx: -hw + r, cy: h - r, r: r, a0: Math.PI * 0.5, a1: Math.PI },
+        { cx: -hw + rb, cy: rb, r: rb, a0: Math.PI, a1: Math.PI * 1.5 },
+        { cx: hw - rb, cy: rb, r: rb, a0: Math.PI * 1.5, a1: Math.PI * 2 }
+      ];
+      for (var c = 0; c < 4; c++) {
+        var co = corners[c];
+        for (var s = 0; s <= segs; s++) {
+          var a = co.a0 + (co.a1 - co.a0) * (s / segs);
+          var nx = Math.cos(a), ny = Math.sin(a);
+          ring.push({ x: co.cx + nx * co.r, y: co.cy + ny * co.r, nx: nx, ny: ny });
+        }
+      }
+      var pos = [], norm = [], uv = [], idx = [];
+      var n = ring.length;
+
+      // Perimeter silver rim
+      var base = 0;
+      for (var i = 0; i < n; i++) {
+        var p = ring[i];
+        pos.push(p.x, p.y, -hz, p.x, p.y, hz);
+        norm.push(p.nx, p.ny, 0, p.nx, p.ny, 0);
+        uv.push(i / n, 0, i / n, 1);
+      }
+      for (var i = 0; i < n; i++) {
+        var j = (i + 1) % n;
+        var a = base + i * 2, b = base + j * 2;
+        idx.push(a, a + 1, b, b, a + 1, b + 1);
+      }
+
+      // Front cap (z = +hz, normal +Z)
+      var fc = pos.length / 3;
+      pos.push(0, h * 0.5, hz); norm.push(0, 0, 1); uv.push(0.5, 0.5);
+      for (var i = 0; i < n; i++) {
+        var p = ring[i];
+        pos.push(p.x, p.y, hz); norm.push(0, 0, 1); uv.push((p.x + hw) / w, 1 - p.y / h);
+      }
+      for (var i = 0; i < n; i++) {
+        var j = (i + 1) % n;
+        idx.push(fc, fc + 1 + i, fc + 1 + j);
+      }
+
+      // Back cap (z = -hz, normal -Z)
+      var bc = pos.length / 3;
+      pos.push(0, h * 0.5, -hz); norm.push(0, 0, -1); uv.push(0.5, 0.5);
+      for (var i = 0; i < n; i++) {
+        var p = ring[i];
+        pos.push(p.x, p.y, -hz); norm.push(0, 0, -1); uv.push(1 - (p.x + hw) / w, 1 - p.y / h);
+      }
+      for (var i = 0; i < n; i++) {
+        var j = (i + 1) % n;
+        idx.push(bc, bc + 1 + j, bc + 1 + i);
+      }
+
+      return createMesh(pos, norm, uv, idx);
+    }
+
+    // Cylinder for rubber feet (axis Y)
+    function buildCylinder(cx, y0, y1, cz, r, segs) {
+      var pos = [], norm = [], uv = [], idx = [];
+      for (var i = 0; i < segs; i++) {
+        var a = (i / segs) * Math.PI * 2;
+        var nx = Math.cos(a), nz = Math.sin(a);
+        pos.push(cx + nx * r, y0, cz + nz * r, cx + nx * r, y1, cz + nz * r);
+        norm.push(nx, 0, nz, nx, 0, nz);
+        uv.push(i / segs, 0, i / segs, 1);
+      }
+      for (var i = 0; i < segs; i++) {
+        var j = (i + 1) % segs;
+        idx.push(i*2, j*2, i*2+1, j*2, j*2+1, i*2+1);
+      }
+      var bc = pos.length / 3;
+      pos.push(cx, y0, cz); norm.push(0, -1, 0); uv.push(0.5, 0.5);
+      for (var i = 0; i < segs; i++) {
+        var a = (i / segs) * Math.PI * 2;
+        pos.push(cx + Math.cos(a) * r, y0, cz + Math.sin(a) * r);
+        norm.push(0, -1, 0); uv.push(0.5, 0.5);
+      }
+      for (var i = 0; i < segs; i++) {
+        var j = (i + 1) % segs;
+        idx.push(bc, bc + 1 + i, bc + 1 + j);
+      }
+      return createMesh(pos, norm, uv, idx);
+    }
+
+    function makeTexture(drawFn, tw, th) {
+      var c = document.createElement('canvas');
+      c.width = tw; c.height = th;
+      var ctx = c.getContext('2d');
+      drawFn(ctx, tw, th);
+      var tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+      return tex;
+    }
+
+    function rrect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // 1. Keyboard + Speakers + Trackpad top-deck texture (matches Apple MacBook Pro 14" Silver)
+    var texDeck = makeTexture(function (ctx, w, h) {
+      var g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#DCDCE1');
+      g.addColorStop(0.5, '#E5E5EA');
+      g.addColorStop(1, '#D8D8DE');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Speaker grilles flanking keyboard
+      ctx.fillStyle = 'rgba(28, 28, 32, 0.58)';
+      var spTop = h * 0.11, spH = h * 0.45;
+      for (var side = 0; side < 2; side++) {
+        var sx0 = side === 0 ? w * 0.042 : w * 0.905;
+        for (var rx = 0; rx < 6; rx++) {
+          for (var ry = 0; ry < 26; ry++) {
+            ctx.beginPath();
+            ctx.arc(sx0 + rx * (w * 0.0095), spTop + ry * (spH / 25), 1.7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Recessed black keyboard well
+      var kx = w * 0.11, ky = h * 0.10, kw = w * 0.78, kh = h * 0.47;
+      ctx.fillStyle = '#141417';
+      rrect(ctx, kx, ky, kw, kh, 12);
+      ctx.fill();
+
+      // 6 rows of MacBook Pro keys
+      var pad = 10, rows = 6;
+      var rh = (kh - pad * 2 - (rows - 1) * 7) / rows;
+      var rowCounts = [14, 14, 14, 13, 12, 10];
+      for (var r = 0; r < rows; r++) {
+        var y = ky + pad + r * (rh + 7);
+        if (r === 5) {
+          // Bottom row with spacebar & inverted-T arrows
+          var segs = [1.0, 1.0, 1.0, 1.25, 5.2, 1.25, 1.0, 1.0, 1.0, 1.0];
+          var total = 0; for (var i = 0; i < segs.length; i++) total += segs[i];
+          var avail = kw - pad * 2 - (segs.length - 1) * 6;
+          var x = kx + pad;
+          for (var i = 0; i < segs.length; i++) {
+            var bw = avail * (segs[i] / total);
+            ctx.fillStyle = '#242429';
+            rrect(ctx, x, y, bw, rh, 4);
+            ctx.fill();
+            x += bw + 6;
+          }
+        } else {
+          var cnt = rowCounts[r];
+          var bw = (kw - pad * 2 - (cnt - 1) * 6) / cnt;
+          for (var c = 0; c < cnt; c++) {
+            var bx = kx + pad + c * (bw + 6);
+            ctx.fillStyle = '#242429';
+            rrect(ctx, bx, y, bw, rh, 4);
+            ctx.fill();
+            // Circular Touch ID ring on top-right key
+            if (r === 0 && c === cnt - 1) {
+              ctx.strokeStyle = '#3F3F46';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.arc(bx + bw * 0.5, y + rh * 0.5, rh * 0.28, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      // Large Force Touch Trackpad
+      var tw = w * 0.42, th2 = h * 0.34;
+      var tx = (w - tw) * 0.5, ty = h * 0.61;
+      ctx.fillStyle = '#D6D6DC';
+      rrect(ctx, tx, ty, tw, th2, 14);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(110, 110, 120, 0.45)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }, 512, 362);
+
+    // 2. Display Screen texture (Black glass bezel + camera notch + Ben's mini Nothing OS site)
+    var texScreen = makeTexture(function (ctx, w, h) {
+      // Black glass bezel
+      ctx.fillStyle = '#09090B';
+      ctx.fillRect(0, 0, w, h);
+
+      // Active Liquid Retina XDR display area
+      var bx = w * 0.028, by = h * 0.032, bw = w - bx * 2, bh = h * 0.91;
+      ctx.save();
+      rrect(ctx, bx, by, bw, bh, 10);
+      ctx.clip();
+
+      // Nothing OS dark canvas + subtle dot matrix
+      ctx.fillStyle = '#0A0A0B';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      for (var dx = bx + 8; dx < bx + bw; dx += 14) {
+        for (var dy = by + 8; dy < by + bh; dy += 14) {
+          ctx.fillRect(dx, dy, 1.5, 1.5);
+        }
+      }
+
+      // Top menu bar pill (Nothing OS navbar)
+      var ny = by + 26, nh = 26, nx = bx + 26, nw = bw - 52;
+      ctx.fillStyle = '#161619';
+      rrect(ctx, nx, ny, nw, nh, 13);
+      ctx.fill();
+      ctx.strokeStyle = '#2D2D34';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Red dot + BEN CAPPEL brand
+      ctx.fillStyle = '#D71921';
+      ctx.beginPath(); ctx.arc(nx + 16, ny + nh * 0.5, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#F4F4F6';
+      ctx.font = 'bold 11px monospace';
+      ctx.fillText('BEN CAPPEL', nx + 26, ny + 17);
+
+      // Nav pills
+      ctx.fillStyle = '#D71921';
+      rrect(ctx, nx + nw - 132, ny + 6, 36, 14, 7); ctx.fill();
+      ctx.fillStyle = '#27272A';
+      rrect(ctx, nx + nw - 90, ny + 6, 36, 14, 7); ctx.fill();
+      rrect(ctx, nx + nw - 48, ny + 6, 36, 14, 7); ctx.fill();
+
+      // Hero card
+      var hy = ny + 38, hh = 86;
+      ctx.fillStyle = '#141417';
+      rrect(ctx, nx, hy, nw, hh, 12);
+      ctx.fill();
+      ctx.strokeStyle = '#2A2A32';
+      ctx.stroke();
+
+      ctx.fillStyle = '#D71921';
+      ctx.font = 'bold 9px monospace';
+      ctx.fillText('// PORTFOLIO // HCDD @ PENN STATE', nx + 16, hy + 20);
+      ctx.fillStyle = '#F4F4F6';
+      ctx.font = 'bold 26px monospace';
+      ctx.fillText('BEN CAPPEL', nx + 16, hy + 50);
+      ctx.fillStyle = '#D71921';
+      rrect(ctx, nx + 16, hy + 60, 74, 16, 8); ctx.fill();
+      ctx.strokeStyle = '#52525B';
+      rrect(ctx, nx + 98, hy + 60, 58, 16, 8); ctx.stroke();
+
+      // 2x2 Project Grid
+      var gy = hy + hh + 12, gh = bh - (gy - by) - 14;
+      var cw = (nw - 12) * 0.5, ch = (gh - 12) * 0.5;
+      var labels = ['01 // PIZZA APP', '02 // LINEKNOW', '03 // JOE\'S UX', '04 // SUPERBROWSE'];
+      for (var i = 0; i < 4; i++) {
+        var col = i % 2, row = Math.floor(i / 2);
+        var cx2 = nx + col * (cw + 12), cy2 = gy + row * (ch + 12);
+        ctx.fillStyle = '#141417';
+        rrect(ctx, cx2, cy2, cw, ch, 10);
+        ctx.fill();
+        ctx.strokeStyle = '#2A2A32';
+        ctx.stroke();
+        ctx.fillStyle = '#D71921';
+        ctx.font = 'bold 9px monospace';
+        ctx.fillText(labels[i], cx2 + 12, cy2 + 18);
+        ctx.fillStyle = '#E4E4E7';
+        rrect(ctx, cx2 + 12, cy2 + 28, cw * 0.65, 6, 3); ctx.fill();
+        ctx.fillStyle = '#3F3F46';
+        rrect(ctx, cx2 + 12, cy2 + 40, cw * 0.82, 4, 2); ctx.fill();
+        rrect(ctx, cx2 + 12, cy2 + 48, cw * 0.55, 4, 2); ctx.fill();
+      }
+
+      // MacBook Pro Camera Notch
+      var notchW = w * 0.125, notchH = 17;
+      ctx.fillStyle = '#09090B';
+      rrect(ctx, (w - notchW) * 0.5, by - 4, notchW, notchH + 4, 6);
+      ctx.fill();
+      ctx.fillStyle = '#1E293B';
+      ctx.beginPath(); ctx.arc(w * 0.5, by + 6, 2.3, 0, Math.PI * 2); ctx.fill();
+
+      ctx.restore();
+    }, 512, 362);
+
+    // 3. Lid Back texture (Brushed Silver Aluminum + crisp mirror-chrome Apple logo with distinct leaf)
+    var texLidBack = makeTexture(function (ctx, w, h) {
+      var g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#E9E9EE');
+      g.addColorStop(0.5, '#DCDCE2');
+      g.addColorStop(1, '#CACAD2');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Centered glossy dark-silver Apple logo (authentic body + prominent angled leaf)
+      ctx.save();
+      var logoH = h * 0.245;
+      var sc = logoH / 170;
+      ctx.translate(w * 0.5 - 85 * sc, h * 0.5 - 85 * sc);
+      ctx.scale(sc, sc);
+
+      var lg = ctx.createLinearGradient(20, 0, 150, 170);
+      lg.addColorStop(0, 'rgba(54, 54, 62, 0.72)');
+      lg.addColorStop(0.5, 'rgba(34, 34, 40, 0.80)');
+      lg.addColorStop(1, 'rgba(20, 20, 26, 0.78)');
+      ctx.fillStyle = lg;
+
+      // Apple body (official silhouette with bite on right)
+      var body = new Path2D('M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.93-9.11-10.72-19.64-14.38-31.6-3.66-11.96-5.49-23.38-5.49-34.27 0-12.8 3.22-23.43 9.67-31.88 6.45-8.46 14.57-12.83 24.36-13.13 4.8 0 10.42 1.48 16.86 4.43 6.44 2.96 10.58 4.47 12.43 4.53 1.44 0 5.95-1.76 13.52-5.27 7.57-3.51 13.95-4.96 19.16-4.36 14.16 1.14 24.81 6.73 31.95 16.79-12.66 7.68-18.92 18.42-18.78 32.22.14 10.74 4.02 19.68 11.65 26.82 5.38 5.05 11.73 7.97 19.04 8.76-1.52 4.62-3.17 9.01-4.95 13.18z');
+      ctx.fill(body);
+
+      // Distinct Apple leaf tilted upper-right (slightly bolder so it stays crystal-clear at mini size)
+      var leaf = new Path2D('M123.5 2.5c.8 11.5-3.4 23.2-11.2 32.0-8.0 9.0-19.4 14.5-30.8 13.6-.8-11.0 4.0-22.8 11.8-31.4C101.2 8.0 113.0 3.0 123.5 2.5z');
+      ctx.fill(leaf);
+
+      ctx.restore();
+    }, 1024, 724);
+
+    // Real Apple MacBook Pro 14" Proportions (312.6 x 221.2 x 15.5 mm -> 3.126 x 2.212 x 0.155)
+    var W = 3.126, D = 2.212, BASE_H = 0.112, LID_T = 0.043, LID_H = 2.16;
+
+    var meshBase = buildRoundedSlab(W, D, 0, BASE_H, 0.115, 7, 0.032);
+    var meshDeck = buildQuadXZ(W - 0.10, D - 0.10, BASE_H + 0.002);
+    var meshHinge = buildBox(0, BASE_H - 0.010, -D * 0.5 + 0.032, 2.18, 0.088, 0.086);
+    var meshThumb = buildBox(0, BASE_H - 0.018, D * 0.5 + 0.001, 0.54, 0.028, 0.008);
+
+    // 4 dark rubber feet on underside
+    var footFX = W * 0.5 - 0.30, footFZ = D * 0.5 - 0.28;
+    var meshFeet = [
+      buildCylinder(-footFX, -0.016, 0.002, -footFZ, 0.11, 14),
+      buildCylinder( footFX, -0.016, 0.002, -footFZ, 0.11, 14),
+      buildCylinder(-footFX, -0.016, 0.002,  footFZ, 0.11, 14),
+      buildCylinder( footFX, -0.016, 0.002,  footFZ, 0.11, 14)
+    ];
+
+    // Real MacBook Pro 14" side ports (Left: MagSafe 3, 2x USB-C, 3.5mm jack; Right: HDMI, USB-C, SDXC)
+    var py = BASE_H * 0.58;
+    var meshPorts = [
+      // Left side (-W/2)
+      buildBox(-W * 0.5 - 0.001, py, -0.76, 0.008, 0.030, 0.145), // MagSafe 3
+      buildBox(-W * 0.5 - 0.001, py, -0.52, 0.008, 0.024, 0.088), // Thunderbolt 1
+      buildBox(-W * 0.5 - 0.001, py, -0.34, 0.008, 0.024, 0.088), // Thunderbolt 2
+      buildBox(-W * 0.5 - 0.001, py, -0.17, 0.008, 0.030, 0.030), // 3.5mm jack
+      // Right side (+W/2)
+      buildBox( W * 0.5 + 0.001, py, -0.74, 0.008, 0.032, 0.155), // HDMI
+      buildBox( W * 0.5 + 0.001, py, -0.49, 0.008, 0.024, 0.088), // Thunderbolt 3
+      buildBox( W * 0.5 + 0.001, py, -0.22, 0.008, 0.020, 0.220)  // SDXC slot
+    ];
+
+    // Lid mesh + display front + lid back
+    var meshLid = buildRoundedLid(W, LID_H, LID_T, 0.115, 7);
+    var meshScreen = buildQuadXY(W - 0.055, LID_H - 0.055, LID_H * 0.5, LID_T * 0.5 + 0.0025, false);
+    var meshLidBack = buildQuadXY(W - 0.04, LID_H - 0.04, LID_H * 0.5, -LID_T * 0.5 - 0.0025, true);
+
+    function drawMesh(mesh, modelMat, vpMat, color, tex, metal, emissive) {
+      var mvp = m4Mul(vpMat, modelMat);
+      gl.uniformMatrix4fv(uMVP, false, new Float32Array(mvp));
+      gl.uniformMatrix4fv(uModel, false, new Float32Array(modelMat));
+      gl.uniformMatrix3fv(uNormMat, false, new Float32Array(m3NormalFromM4(modelMat)));
+      gl.uniform3fv(uColor, color);
+      gl.uniform1f(uMetal, metal);
+      gl.uniform1f(uEmissive, emissive);
+      if (tex) {
+        gl.uniform1f(uUseTex, 1.0);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.uniform1i(uTex, 0);
+      } else {
+        gl.uniform1f(uUseTex, 0.0);
+      }
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
+      gl.enableVertexAttribArray(locPos);
+      gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.nbo);
+      gl.enableVertexAttribArray(locNorm);
+      gl.vertexAttribPointer(locNorm, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.tbo);
+      gl.enableVertexAttribArray(locUV);
+      gl.vertexAttribPointer(locUV, 2, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
+      gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.clearColor(0, 0, 0, 0);
+
+    var camPos = [0, 2.05, 5.85];
+    var proj = m4Persp(32, canvas.width / canvas.height, 0.1, 40.0);
+    var view = m4LookAt(camPos, [0, 0.72, 0], [0, 1, 0]);
+    var vp = m4Mul(proj, view);
+    gl.uniform3fv(uCamPos, camPos);
+
+    var silver = [0.85, 0.855, 0.88];
+    var darkHinge = [0.09, 0.09, 0.105];
+    var portCol = [0.07, 0.07, 0.085];
+    var thumbCol = [0.42, 0.43, 0.46];
+
+    // Lid pivot relative to base: rear edge (z = -D/2 + 0.055), y = BASE_H + 0.015, open 106 deg (16 deg back)
+    var lidLocal = m4Mul(m4Trans(0, BASE_H - 0.004, -D * 0.5 + 0.044), m4RotX(-16 * Math.PI / 180));
+
+    var angleY = -0.58; // radians
+    var lastTime = performance.now();
+
+    function render(now) {
+      var dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      angleY = (angleY + 0.56 * dt) % (Math.PI * 2);
+
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      var root = m4RotY(angleY);
+
+      // Base unibody + deck + hinge + thumb notch + feet + ports
+      drawMesh(meshBase, root, vp, silver, null, 0.85, 0.0);
+      drawMesh(meshDeck, root, vp, [1,1,1], texDeck, 0.25, 0.0);
+      drawMesh(meshHinge, root, vp, darkHinge, null, 0.15, 0.0);
+      drawMesh(meshThumb, root, vp, thumbCol, null, 0.2, 0.0);
+      for (var i = 0; i < meshFeet.length; i++) {
+        drawMesh(meshFeet[i], root, vp, darkHinge, null, 0.1, 0.0);
+      }
+      for (var i = 0; i < meshPorts.length; i++) {
+        drawMesh(meshPorts[i], root, vp, portCol, null, 0.1, 0.0);
+      }
+
+      // Lid unibody + display screen + Apple logo back
+      var lidModel = m4Mul(root, lidLocal);
+      drawMesh(meshLid, lidModel, vp, silver, null, 0.85, 0.0);
+      drawMesh(meshScreen, lidModel, vp, [1,1,1], texScreen, 0.12, 0.72);
+      drawMesh(meshLidBack, lidModel, vp, [1,1,1], texLidBack, 0.55, 0.0);
+
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
   })();
 })();
 

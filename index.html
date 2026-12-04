@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ben Cappel — Human-Centered Design &amp; Development Portfolio</title>
-  <link rel="icon" type="image/png" sizes="128x128" href="favicon.png?v=3" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
-  <link rel="apple-touch-icon" sizes="128x128" href="favicon.png?v=3" />
+  <link rel="icon" type="image/png" sizes="128x128" href="favicon.png?v=4" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4" />
+  <link rel="apple-touch-icon" sizes="128x128" href="favicon.png?v=4" />
   <style>
 /* latin */
 @font-face {
@@ -120,6 +120,65 @@
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+  
+    /* === ABOUT ME SKILL HOVER BLURBS === */
+    .skill-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.375rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px dashed rgba(113, 113, 122, 0.6);
+      cursor: default;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    }
+    .skill-pill:hover,
+    .skill-pill:focus {
+      border-color: #D71921;
+      background-color: rgba(215, 25, 33, 0.16);
+      color: #F4F4F6;
+      transform: translateY(-1px);
+      outline: none;
+      z-index: 30;
+    }
+    [data-theme="light"] .skill-pill:hover,
+    [data-theme="light"] .skill-pill:focus {
+      color: #111114;
+    }
+    .skill-tooltip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      transform: translateX(-50%) translateY(6px);
+      width: 248px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: #141418;
+      border: 1px dashed #D71921;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.72);
+      color: #E4E4E7;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: left;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+      z-index: 60;
+    }
+    [data-theme="light"] .skill-tooltip {
+      background: #FFFFFF;
+      color: #27272A;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
+    }
+    .skill-pill:hover .skill-tooltip,
+    .skill-pill:focus .skill-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
     }
 
   </style>
@@ -278,7 +337,7 @@
 .bg-nothing-red { background-color: #D71921; }
 .bg-nothing-red\/10 { background-color: rgba(215, 25, 33, 0.1); }
 .bg-nothing-red\/15 { background-color: rgba(215, 25, 33, 0.15); }
-.hover\:bg-red-700:hover { background-color: #B91C1C; }
+.hover\:bg-red-700:hover { background-color: #b91c1c; }
 .hover\:border-nothing-red:hover { border-color: #D71921; }
 .hover\:text-nothing-red:hover { color: #D71921; }
 .group:hover .group-hover\:text-nothing-red { color: #D71921; }
@@ -441,7 +500,7 @@ h1, h2, h3, p { margin: 0; }
       letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
       transition: background-color 0.16s ease, transform 0.15s ease;
     }
-    .figma-link-pill:hover { background-color: #B91C1C; transform: translateY(-1px); }
+    .figma-link-pill:hover { background-color: #b91c1c; transform: translateY(-1px); }
     .stage-pill {
       font-family: 'Space Mono', monospace; font-size: 0.72rem; padding: 6px 14px; border-radius: 9999px;
       border: 1px dashed var(--border-line); background-color: var(--bg-surface);
@@ -478,7 +537,7 @@ h1, h2, h3, p { margin: 0; }
       background: rgba(215, 25, 33, 0.20); border: 1.5px dashed #D71921;
       box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75) inset;
     }
-    .show-tap-areas .hotspot-input { border: 1.5px dashed #2563EB; background: rgba(37, 99, 235, 0.12); }
+    .show-tap-areas .hotspot-input { border: 1.5px dashed #D71921; background: rgba(215, 25, 33, 0.12); }
     .hotspot-label {
       position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
       background: #111113; border: 1px solid #D71921; color: #FFFFFF;
@@ -887,7 +946,7 @@ h1, h2, h3, p { margin: 0; }
               <span class="w-1.5 h-1.5 rounded-full bg-nothing-red"></span>
               PENN STATE UNIVERSITY PARK // HCDD // CLASS OF 2029
             </div>
-            <h1 data-nav="snake" title="Click for a Nothing Glyph Easter Egg" class="font-dot text-5xl sm:text-7xl tracking-wider uppercase leading-none mb-5 cursor-pointer hover:text-nothing-red transition-colors inline-block">BEN CAPPEL</h1>
+            <h1 class="font-dot text-5xl sm:text-7xl tracking-wider uppercase leading-none mb-5">BEN CAPPEL</h1>
             <p class="text-base sm:text-lg text-secondary max-w-2xl leading-relaxed">I am a Human-Centered Design and Development student at Penn State focused on UX and UI design. I build interactive Figma prototypes and do user research to make everyday apps and websites simpler to use.</p>
           </div>
           <div class="lg:col-span-5 flex items-center justify-center">
@@ -977,10 +1036,13 @@ h1, h2, h3, p { margin: 0; }
               <span class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase">PROJECT 01 // MOBILE ORDERING UX</span>
               <h2 class="font-dot text-3xl sm:text-5xl tracking-wide uppercase mt-1">Pizza Delivery App</h2>
             </div>
-            <a href="https://www.figma.com/design/ALjxuZwrF5B5ERdF5mr1BS/pizza-delivery-app?node-id=0-1&t=XjGMtHfebrBVx60y-1" target="_blank" rel="noopener noreferrer" class="figma-link-pill">
-              <svg width="14" height="14" viewBox="0 0 38 57" fill="currentColor" aria-hidden="true"><path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5zM9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0zM0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5zM0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5zM19 0h9.5a9.5 9.5 0 0 1 0 19H19V0z"/></svg>
-              <span>View in Figma -&gt;</span>
-            </a>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-project-detail="pizza" class="px-4 py-2 rounded-full bg-nothing-red text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition cursor-pointer border-0">Learn More -&gt;</button>
+              <a href="https://www.figma.com/design/ALjxuZwrF5B5ERdF5mr1BS/pizza-delivery-app?node-id=0-1&t=XjGMtHfebrBVx60y-1" target="_blank" rel="noopener noreferrer" class="figma-link-pill">
+                <svg width="14" height="14" viewBox="0 0 38 57" fill="currentColor" aria-hidden="true"><path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5zM9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0zM0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5zM0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5zM19 0h9.5a9.5 9.5 0 0 1 0 19H19V0z"/></svg>
+                <span>View in Figma -&gt;</span>
+              </a>
+            </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
             <div class="p-3 rounded-2xl bg-elevated border border-dashed border-zinc-600/40"><span class="text-secondary block text-[10px] uppercase">ROLE</span><span class="font-bold">Sole Leader &amp; Designer (Individual Project)</span></div>
@@ -1047,10 +1109,13 @@ h1, h2, h3, p { margin: 0; }
               <span class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase">PROJECT 02 // HEALTHCARE &amp; QUEUE TRANSPARENCY UX</span>
               <h2 class="font-dot text-3xl sm:text-5xl tracking-wide uppercase mt-1">LineKnow 1.0</h2>
             </div>
-            <a href="https://www.figma.com/design/eZVBs3rgB7deUVqR1tyc0e/lineknow-1.0?node-id=0-1&t=uGbhVZhH2MvR4JDv-1" target="_blank" rel="noopener noreferrer" class="figma-link-pill">
-              <svg width="14" height="14" viewBox="0 0 38 57" fill="currentColor" aria-hidden="true"><path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5zM9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0zM0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5zM0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5zM19 0h9.5a9.5 9.5 0 0 1 0 19H19V0z"/></svg>
-              <span>View in Figma -&gt;</span>
-            </a>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-project-detail="lineknow" class="px-4 py-2 rounded-full bg-nothing-red text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition cursor-pointer border-0">Learn More -&gt;</button>
+              <a href="https://www.figma.com/design/eZVBs3rgB7deUVqR1tyc0e/lineknow-1.0?node-id=0-1&t=uGbhVZhH2MvR4JDv-1" target="_blank" rel="noopener noreferrer" class="figma-link-pill">
+                <svg width="14" height="14" viewBox="0 0 38 57" fill="currentColor" aria-hidden="true"><path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5zM9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0zM0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5zM0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5zM19 0h9.5a9.5 9.5 0 0 1 0 19H19V0z"/></svg>
+                <span>View in Figma -&gt;</span>
+              </a>
+            </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
             <div class="p-3 rounded-2xl bg-elevated border border-dashed border-zinc-600/40"><span class="text-secondary block text-[10px] uppercase">ROLE</span><span class="font-bold">Sole Leader &amp; Designer (Individual Project)</span></div>
@@ -1121,7 +1186,10 @@ h1, h2, h3, p { margin: 0; }
               <span class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase">PROJECT 03 // UX RESEARCH &amp; WEBSITE AUDIT</span>
               <h2 class="font-dot text-3xl sm:text-5xl tracking-wide uppercase mt-1">Joe's Pizza &amp; Restaurant</h2>
             </div>
-            <span class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-nothing-red/10 border border-nothing-red/30 text-nothing-red font-bold uppercase">GD 110 MIDTERM · 2/25/26</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-project-detail="joes" class="px-4 py-2 rounded-full bg-nothing-red text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition cursor-pointer border-0">Learn More -&gt;</button>
+              <span class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-nothing-red/10 border border-nothing-red/30 text-nothing-red font-bold uppercase">GD 110 MIDTERM · 2/25/26</span>
+            </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
             <div class="p-3 rounded-2xl bg-elevated border border-dashed border-zinc-600/40"><span class="text-secondary block text-[10px] uppercase">ROLE</span><span class="font-bold">Sole Leader &amp; Researcher (Individual Project)</span></div>
@@ -1162,10 +1230,13 @@ h1, h2, h3, p { margin: 0; }
               <span class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase">PROJECT 04 // DESKTOP BROWSER UX CONCEPT (IN PROGRESS)</span>
               <h2 class="font-dot text-3xl sm:text-5xl tracking-wide uppercase mt-1">SuperBrowse</h2>
             </div>
-            <a href="https://www.figma.com/design/XxoHxQZ7J85NBXsnoCEKyj/super-browse-concepts?node-id=0-1&amp;t=o0u74s3uYqebpqYe-1" target="_blank" rel="noopener noreferrer" class="figma-link-pill">
-              <svg width="14" height="14" viewBox="0 0 38 57" fill="currentColor" aria-hidden="true"><path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5zM9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0zM0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5zM0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5zM19 0h9.5a9.5 9.5 0 0 1 0 19H19V0z"/></svg>
-              <span>View in Figma -&gt;</span>
-            </a>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-project-detail="superbrowse" class="px-4 py-2 rounded-full bg-nothing-red text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition cursor-pointer border-0">Learn More -&gt;</button>
+              <a href="https://www.figma.com/design/XxoHxQZ7J85NBXsnoCEKyj/super-browse-concepts?node-id=0-1&amp;t=o0u74s3uYqebpqYe-1" target="_blank" rel="noopener noreferrer" class="figma-link-pill">
+                <svg width="14" height="14" viewBox="0 0 38 57" fill="currentColor" aria-hidden="true"><path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5zM9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0zM0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5zM0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5zM19 0h9.5a9.5 9.5 0 0 1 0 19H19V0z"/></svg>
+                <span>View in Figma -&gt;</span>
+              </a>
+            </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
             <div class="p-3 rounded-2xl bg-elevated border border-dashed border-zinc-600/40"><span class="text-secondary block text-[10px] uppercase">ROLE &amp; STATUS</span><span class="font-bold">Sole Leader &amp; Designer · Work in Progress</span></div>
@@ -1312,26 +1383,27 @@ h1, h2, h3, p { margin: 0; }
               <div class="space-y-3">
                 <span class="font-mono text-xs font-bold text-nothing-red uppercase tracking-widest block">// TECHNICAL &amp; DESIGN TOOLS</span>
                 <div class="flex flex-wrap gap-2 font-mono text-xs">
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">UX/UI Design</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Figma</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Canva</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Adobe Suite</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Final Cut Pro</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">UX Research</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Prototyping</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Intro App Dev</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Python</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Basic SQL</span>
+                  <span class="skill-pill" tabindex="0">UX/UI Design<span class="skill-tooltip" role="tooltip">Designing clean mobile and desktop interfaces focused on clear layouts, easy navigation, and real user needs.</span></span>
+                  <span class="skill-pill" tabindex="0">Figma<span class="skill-tooltip" role="tooltip">My main design tool for building multi-screen interactive prototypes like Pizza Delivery App, LineKnow 1.0, and SuperBrowse.</span></span>
+                  <span class="skill-pill" tabindex="0">Miro<span class="skill-tooltip" role="tooltip">Mapping user flows, brainstorming ideas, and organizing research boards visually during early UX planning.</span></span>
+                  <span class="skill-pill" tabindex="0">Canva<span class="skill-tooltip" role="tooltip">Creating quick visual presentations, layout mockups, and clean graphics for class projects and concepts.</span></span>
+                  <span class="skill-pill" tabindex="0">Adobe Suite<span class="skill-tooltip" role="tooltip">Editing graphics, visual assets, and layouts across Adobe creative apps to polish design work.</span></span>
+                  <span class="skill-pill" tabindex="0">Final Cut Pro<span class="skill-tooltip" role="tooltip">Editing videos, pacing clips, and putting together clean visual stories in my free time and for projects.</span></span>
+                  <span class="skill-pill" tabindex="0">UX Research<span class="skill-tooltip" role="tooltip">Running competitor analyses, building user personas, and mapping user journeys like I did for my Joe's Pizza website audit.</span></span>
+                  <span class="skill-pill" tabindex="0">Prototyping<span class="skill-tooltip" role="tooltip">Turning early ideas into clickable flows with linked screens, hover states, and realistic interactions to test usability.</span></span>
+                  <span class="skill-pill" tabindex="0">Intro App Dev<span class="skill-tooltip" role="tooltip">Learning foundational app development concepts in Penn State HCDD so I can design interfaces that are realistic to build.</span></span>
+                  <span class="skill-pill" tabindex="0">Python<span class="skill-tooltip" role="tooltip">Writing introductory Python scripts and learning core programming logic through coursework.</span></span>
+                  <span class="skill-pill" tabindex="0">Basic SQL<span class="skill-tooltip" role="tooltip">Working with basic database queries and understanding how structured data supports apps and websites.</span></span>
                 </div>
               </div>
               <div class="pt-4 border-t border-dashed border-zinc-700/40 space-y-3">
                 <span class="font-mono text-xs font-bold text-nothing-red uppercase tracking-widest block">// CORE STRENGTHS</span>
                 <div class="flex flex-wrap gap-2 font-mono text-xs">
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Customer Service</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Team Collaboration</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Organized</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Detail Oriented</span>
-                  <span class="px-3 py-1.5 rounded-full border border-dashed border-zinc-500/60">Quick Learner</span>
+                  <span class="skill-pill" tabindex="0">Customer Service<span class="skill-tooltip" role="tooltip">Built through working as a Sales Associate at Kohl's, helping shoppers, running registers, and solving everyday problems calmly.</span></span>
+                  <span class="skill-pill" tabindex="0">Team Collaboration<span class="skill-tooltip" role="tooltip">Working with other students in the Penn State UX Design Club and leading groups through five years of marching band and seven years of jazz band.</span></span>
+                  <span class="skill-pill" tabindex="0">Organized<span class="skill-tooltip" role="tooltip">Keeping multi-screen Figma files, project deliverables, and busy school schedules structured and easy to follow.</span></span>
+                  <span class="skill-pill" tabindex="0">Detail Oriented<span class="skill-tooltip" role="tooltip">Paying close attention to spacing, alignment, consistent flows, and small usability details that make a product feel right.</span></span>
+                  <span class="skill-pill" tabindex="0">Quick Learner<span class="skill-tooltip" role="tooltip">Picking up new design tools, feedback, and technical concepts fast and putting them straight into my next project.</span></span>
                 </div>
               </div>
             </div>
@@ -1434,7 +1506,7 @@ h1, h2, h3, p { margin: 0; }
         </div>
         <div class="mb-7">
           <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-nothing-red mb-3">02 // SKILLS</h2>
-          <div class="p-4 rounded-2xl bg-elevated border border-dashed border-zinc-600/50 text-sm text-secondary leading-relaxed">UX/UI design, introductory application development, Figma, Canva, Adobe Suite, Final Cut Pro, UX Research, Wireframing, Prototyping, Python, Basic SQL</div>
+          <div class="p-4 rounded-2xl bg-elevated border border-dashed border-zinc-600/50 text-sm text-secondary leading-relaxed">UX/UI design, introductory application development, Figma, Miro, Canva, Adobe Suite, Final Cut Pro, UX Research, Wireframing, Prototyping, Python, Basic SQL</div>
         </div>
         <div class="mb-7">
           <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-nothing-red mb-3">03 // EXPERIENCE</h2>
@@ -1484,6 +1556,78 @@ h1, h2, h3, p { margin: 0; }
         </div>
       </div>
     </section>
+
+    <section id="view-project-detail" class="page-view space-y-6">
+      <div class="bento-card crosshair-tl crosshair-tr p-6 sm:p-10 space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-zinc-700/50 pb-5 pt-1">
+          <button type="button" id="pd-back-btn" class="px-4 py-2 rounded-full border border-dashed border-zinc-500/70 hover:border-nothing-red hover:text-nothing-red font-mono text-xs font-bold uppercase tracking-wider transition cursor-pointer bg-transparent text-secondary">&lt;- Back to Projects</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="pd-open-proto-btn" class="px-4 py-2 rounded-full bg-nothing-red text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition cursor-pointer border-0">Open Interactive Prototype -&gt;</button>
+            <a id="pd-figma-link" href="#" target="_blank" rel="noopener noreferrer" class="figma-link-pill">
+              <svg width="14" height="14" viewBox="0 0 38 57" fill="currentColor" aria-hidden="true"><path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5zM9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0zM0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5zM0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5zM19 0h9.5a9.5 9.5 0 0 1 0 19H19V0z"/></svg>
+              <span>View in Figma -&gt;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <span id="pd-kicker" class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase block"></span>
+          <h1 id="pd-title" class="font-dot text-4xl sm:text-6xl tracking-wide uppercase"></h1>
+          <p id="pd-subtitle" class="text-base sm:text-lg text-secondary leading-relaxed max-w-3xl"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono text-xs">
+          <div class="p-4 rounded-2xl bg-elevated border border-dashed border-zinc-600/40"><span class="text-secondary block text-[10px] uppercase mb-1">ROLE</span><span id="pd-role" class="font-bold"></span></div>
+          <div class="p-4 rounded-2xl bg-elevated border border-dashed border-zinc-600/40"><span class="text-secondary block text-[10px] uppercase mb-1">TOOLS</span><span id="pd-tools" class="font-bold"></span></div>
+          <div class="p-4 rounded-2xl bg-elevated border border-dashed border-zinc-600/40"><span class="text-secondary block text-[10px] uppercase mb-1">SCOPE</span><span id="pd-scope" class="font-bold"></span></div>
+          <div class="p-4 rounded-2xl bg-elevated border border-dashed border-zinc-600/40"><span class="text-secondary block text-[10px] uppercase mb-1">FOCUS</span><span id="pd-focus" class="font-bold"></span></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl bg-elevated border border-dashed border-zinc-600/40 space-y-2.5">
+            <span class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase block">01 // OVERVIEW &amp; PROBLEM</span>
+            <p id="pd-overview" class="text-sm text-secondary leading-relaxed"></p>
+          </div>
+          <div class="p-6 rounded-2xl bg-elevated border border-dashed border-zinc-600/40 space-y-2.5">
+            <span class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase block">02 // DESIGN GOALS</span>
+            <p id="pd-goals" class="text-sm text-secondary leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <span id="pd-breakdown-heading" class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase block">03 // SCREEN &amp; ARCHITECTURE BREAKDOWN</span>
+          <div id="pd-breakdown-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-elevated border border-dashed border-zinc-600/40 space-y-2.5">
+          <span class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase block">04 // PROCESS &amp; KEY DECISIONS</span>
+          <p id="pd-process" class="text-sm text-secondary leading-relaxed"></p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-elevated border border-dashed border-zinc-600/40 space-y-3">
+          <span class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase block">05 // KEY HIGHLIGHTS</span>
+          <ul id="pd-highlights" class="space-y-2 text-sm text-secondary leading-relaxed list-disc pl-5"></ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-elevated border border-dashed border-nothing-red/50 space-y-2.5">
+          <span class="font-mono text-xs font-bold text-nothing-red tracking-widest uppercase block">06 // REFLECTION</span>
+          <p id="pd-reflection" class="text-sm text-secondary leading-relaxed"></p>
+        </div>
+
+        <div class="pt-5 border-t border-dashed border-zinc-700/50 space-y-4">
+          <p id="pd-credit" class="font-mono text-[11px] text-secondary"></p>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="font-mono text-[11px] text-secondary uppercase tracking-wider">EXPLORE OTHER PROJECTS:</span>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-project-detail="pizza" class="pd-switch-btn px-3.5 py-1.5 rounded-full border border-dashed border-zinc-500/70 hover:border-nothing-red font-mono text-xs transition cursor-pointer bg-transparent text-secondary">01 Pizza App</button>
+              <button type="button" data-project-detail="lineknow" class="pd-switch-btn px-3.5 py-1.5 rounded-full border border-dashed border-zinc-500/70 hover:border-nothing-red font-mono text-xs transition cursor-pointer bg-transparent text-secondary">02 LineKnow 1.0</button>
+              <button type="button" data-project-detail="joes" class="pd-switch-btn px-3.5 py-1.5 rounded-full border border-dashed border-zinc-500/70 hover:border-nothing-red font-mono text-xs transition cursor-pointer bg-transparent text-secondary">03 Joe's Pizza</button>
+              <button type="button" data-project-detail="superbrowse" class="pd-switch-btn px-3.5 py-1.5 rounded-full border border-dashed border-zinc-500/70 hover:border-nothing-red font-mono text-xs transition cursor-pointer bg-transparent text-secondary">04 SuperBrowse</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="no-print max-w-6xl w-full mx-auto px-4 sm:px-6 pb-8 pt-2">
     <div class="bento-solid px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-secondary">
@@ -1522,13 +1666,13 @@ h1, h2, h3, p { margin: 0; }
   }
 
   window.goToPage = function (pageId, projectFilter) {
-    var validPages = { home: true, projects: true, about: true, resume: true, snake: true };
+    var validPages = { home: true, projects: true, about: true, resume: true, snake: true, 'project-detail': true };
     var target = validPages[pageId] ? pageId : 'home';
     document.querySelectorAll('.page-view').forEach(function (sec) {
       sec.classList.toggle('is-active', sec.id === 'view-' + target);
     });
     document.querySelectorAll('.nav-btn').forEach(function (btn) {
-      var isMatch = btn.getAttribute('data-nav') === target;
+      var isMatch = btn.getAttribute('data-nav') === target || (target === 'project-detail' && btn.getAttribute('data-nav') === 'projects');
       btn.classList.toggle('is-active', isMatch);
       if (isMatch) btn.setAttribute('aria-current', 'page');
       else btn.removeAttribute('aria-current');
@@ -3988,6 +4132,287 @@ h1, h2, h3, p { margin: 0; }
 
 })();
 
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var PROJECT_DETAILS = {
+    pizza: {
+      kicker: 'PROJECT 01 // MOBILE ORDERING UX',
+      title: 'Pizza Delivery App',
+      subtitle: 'A complete 16 screen mobile ordering prototype built in Figma to make customizing and checking out a pizza order fast and clear.',
+      role: 'Sole Leader & Designer (Individual Project)',
+      tools: 'Figma',
+      scope: '16 Mobile Frames · 3 Parallel Pizza Flows',
+      figmaUrl: 'https://www.figma.com/design/ALjxuZwrF5B5ERdF5mr1BS/pizza-delivery-app?node-id=0-1&t=XjGMtHfebrBVx60y-1',
+      focus: 'Mobile Ordering Flow & Pricing Clarity',
+      protoLabel: 'Open Interactive Prototype ->',
+      breakdownHeading: '03 // SCREEN & ARCHITECTURE BREAKDOWN',
+      breakdown: [
+        {
+          label: 'PART 01 // ENTRY & MENU',
+          title: 'Login, Home & Menu',
+          text: 'Starts with an interactive Account Login screen and moves into a clean Home screen and Menu hub. Users can jump straight into ordering or use the dedicated top right log out control at any time.'
+        },
+        {
+          label: 'PART 02 // 3 PARALLEL FLOWS',
+          title: 'Pepperoni, Cheese & Supreme',
+          text: 'Each pizza type runs through its own 4 screen pipeline with upfront Small, Medium, and Large pricing: Pepperoni ($10, $12, $15), Cheese ($7, $9, $10), and Supreme ($15, $18, $20).'
+        },
+        {
+          label: 'PART 03 // REVIEW & CHECKOUT',
+          title: 'Summary, Payment & Confirm',
+          text: 'Every path leads through an explicit Order Summary verification step before Checkout and Confirmation, with consistent back buttons so users can change sizes or toppings without starting over.'
+        }
+      ],
+      overview: 'Food ordering apps often bury size pricing or force users through cluttered checkout steps that make it frustrating to adjust an order before paying. I created the Pizza Delivery App to design a complete mobile ordering funnel from account login and the home screen through menu browsing, size customization, order summary, checkout, and final confirmation. Every single screen was built to remove friction and keep the ordering path obvious.',
+      goals: 'My main goals were to keep pricing transparent before users ever reach payment, make moving backward and forward between screens predictable, and provide clean session control through a dedicated top right log out option. I also wanted the prototype to feel realistic enough that someone could tap through all 16 frames from start to finish without hitting a dead end.',
+      process: 'I mapped out the entire user flow first so that Pepperoni, Cheese, and Supreme each followed a parallel four screen architecture with identical button placement, visual hierarchy, and spacing. By keeping every customization and summary screen structurally aligned, a user who switches from Pepperoni to Supreme immediately knows where to tap to pick a size, check the total, or go back. I then linked every interactive hotspot across all 16 frames in Figma so the whole journey works like a real mobile app.',
+      highlights: [
+        'Designed 16 connected mobile screens covering Login, Home, Menu, Customize, Order Summary, Checkout, and Confirmation.',
+        'Built three parallel 4 screen ordering pipelines for Pepperoni ($10/$12/$15), Cheese ($7/$9/$10), and Supreme ($15/$18/$20).',
+        'Added an explicit Order Summary verification step before payment so users can double check their pizza and price with confidence.',
+        'Kept navigation predictable across every frame with consistent back buttons and a dedicated top right log out control.',
+        'Wired every screen into a full interactive Figma prototype with realistic input fields and clickable flows.'
+      ],
+      reflection: 'Building every screen on my own taught me how much small layout details affect the whole ordering experience. Early on, keeping buttons, spacing, and pricing aligned across three different pizza flows took a lot of back and forth, and it showed me why setting up reusable patterns in Figma early saves time and keeps the interface feeling natural.',
+      credit: 'CREDIT: Sole Leader, user flow mapping, and 16 screen interactive prototyping by Ben Cappel in Figma.'
+    },
+    lineknow: {
+      kicker: 'PROJECT 02 // HEALTHCARE & QUEUE TRANSPARENCY UX',
+      title: 'LineKnow 1.0',
+      subtitle: 'A 15 screen mobile UX prototype designed for urgent care clinics in State College so patients can see wait times and join a queue safely.',
+      role: 'Sole Leader & Designer (Individual Project)',
+      tools: 'Figma',
+      scope: '15 Mobile Frames · State College Urgent Care',
+      figmaUrl: 'https://www.figma.com/design/eZVBs3rgB7deUVqR1tyc0e/lineknow-1.0?node-id=0-1&t=uGbhVZhH2MvR4JDv-1',
+      focus: 'Healthcare Safety & Live Wait Transparency',
+      protoLabel: 'Open Interactive Prototype ->',
+      breakdownHeading: '03 // SAFETY & QUEUE ARCHITECTURE',
+      breakdown: [
+        {
+          label: 'PART 01 // SAFETY GATE',
+          title: '911 Emergency Disclaimer',
+          text: 'Before joining any line, users must read and agree to the 911 Emergency Medical Disclaimer so true medical emergencies are directed to call 911 immediately instead of waiting in an urgent care queue.'
+        },
+        {
+          label: 'PART 02 // LOCAL CLINICS',
+          title: 'State College Provider Branching',
+          text: 'Routes patients to real local facilities with live wait badges: UPMC Urgent Care (1613 N Atherton St, Suite B, 25 Min), Mount Nittany ExpressCARE (2051 S Atherton St, 15 Min), and Medical Center ED (155 Wellness Wy, 35 Min).'
+        },
+        {
+          label: 'PART 03 // QUEUE & EXIT',
+          title: 'Visual Queue Grid & Safe Cancel',
+          text: 'Pairs live wait estimates with numbered person icon queue grids and progress bars, plus a clear Yes Cancel and No Stay guardrail ending on a reassuring STAY Healthy confirmation screen.'
+        }
+      ],
+      overview: 'Walking into an urgent care clinic without knowing how long the wait will be adds extra stress when you are already sick or injured. LineKnow 1.0 explores a mobile virtual queue built specifically for State College residents and Penn State students so they can compare nearby clinics, see real wait estimates, and hold their spot in line before arriving.',
+      goals: 'My top priority was patient safety and clarity under pressure. People looking for urgent care are often anxious, uncomfortable, or in a rush, so I wanted every screen to be calm, easy to scan quickly, and honest about wait times while making sure serious emergencies are stopped at the door and sent to 911.',
+      process: 'I designed a consent gated onboarding screen where users tap Read to review the 911 disclaimer and toggle I Agree before the Continue button lets them move forward. From there, I branched the flow across UPMC Urgent Care, Mount Nittany ExpressCARE, and Mount Nittany Medical Center with real State College street addresses so the prototype feels grounded in a real community. Inside each queue screen, I combined numeric wait badges with numbered person icon grids and progress bars so patients can understand their exact spot visually. Finally, I built a penalty free cancellation flow with Yes Cancel and No Stay confirmation buttons so nobody leaves the line by mistake.',
+      highlights: [
+        'Designed a required consent gated 911 Emergency Medical Disclaimer screen before any queue check in begins.',
+        'Mapped three real State College providers with exact street addresses: UPMC Urgent Care, Mount Nittany ExpressCARE, and Medical Center ED.',
+        'Paired live wait time badges (25 Min, 15 Min, and 35 Min) with numbered person icon queue grids and visual progress bars.',
+        'Created a clear cancellation guardrail with Yes Cancel and No Stay options leading to a reassuring STAY Healthy screen.',
+        'Connected all 15 frames into a complete interactive Figma flow covering onboarding, clinic selection, queue tracking, and exit states.'
+      ],
+      reflection: 'Working through a healthcare flow by myself made me think a lot more carefully about clarity under stress. People using an urgent care app are usually anxious or in a hurry, so every screen needed to be straightforward with zero extra clutter. Mapping out the cancellation and safety states taught me that edge cases matter just as much as the main booking path.',
+      credit: 'CREDIT: Sole Leader, safety flow planning, and 15 screen interactive prototyping by Ben Cappel in Figma.'
+    },
+    joes: {
+      kicker: 'PROJECT 03 // UX RESEARCH & WEBSITE AUDIT',
+      title: "Joe's Pizza & Restaurant",
+      subtitle: 'An 8 page GD 110 UX research study and website usability audit for Joe\'s Pizza West End in Williamsport, Pennsylvania.',
+      role: 'Sole Leader & Researcher (Individual Project)',
+      tools: 'UX Research · Competitor Mapping · Personas · Journey Mapping',
+      scope: 'GD 110 Midterm · 8 Page Study · 3 Personas & Journey Maps',
+      figmaUrl: '',
+      focus: 'Local Restaurant Usability & Customer Journeys',
+      protoLabel: 'Open Interactive Research Tabs ->',
+      breakdownHeading: '03 // RESEARCH DELIVERABLES & AUDIT FINDINGS',
+      breakdown: [
+        {
+          label: 'PART 01 // MARKET MAP',
+          title: 'Competitor Venn Diagram',
+          text: 'Positioned Joe\'s Pizza West End right between Hometown Specialties (Pudgie\'s, Old School Pizza) and Sit Down dining (Stonehouse, Basil Wood Fired, Rivels), separate from Domino\'s, Pizza Hut, Little Caesars, Sheetz, and Wegmans.'
+        },
+        {
+          label: 'PART 02 // 3 PERSONAS',
+          title: 'Liam, Noah & Shyla',
+          text: 'Built three detailed personas with 7 step journeys: Liam Johnson (39, Park Ranger needing quick mobile pickup), Noah Williams (19, Penn College Cybersecurity student hunting for the $6 lunch special and study seating), and Shyla Smith (27, freelance Photography Assistant needing a laptop friendly spot).'
+        },
+        {
+          label: 'PART 03 // 3 UX ISSUES',
+          title: 'Website Usability Audit',
+          text: 'Uncovered three concrete site problems: a laggy third party mobile ordering portal for Liam, missing seating and public WiFi details on the About Us page for Noah, and thin hard to read mobile script fonts with no remote work cues for Shyla.'
+        }
+      ],
+      overview: 'Local restaurants rely on their websites to bring in hungry customers quickly, but small usability issues can push visitors to give up and order somewhere else. For my GD 110 midterm, I conducted a full 8 page UX research study and website audit for Joe\'s Pizza and Restaurant in the West End of Williamsport, Pennsylvania.',
+      goals: 'I wanted to understand where Joe\'s Pizza sits in the local Williamsport dining market, identify the different types of real customers visiting the website, and trace the exact steps where friction appears across both mobile and desktop screens.',
+      process: 'I started by building a three circle competitor Venn diagram comparing Fast Food chains, Hometown Specialties, and Sit Down restaurants, plus hybrid grab and go spots like Sheetz and Wegmans. Next, I created three grounded customer personas (Liam Johnson, Noah Williams, and Shyla Smith) based on different devices, schedules, and goals. I walked each persona through a full seven step journey map covering Awareness, Consideration, and Decision. Tying every usability finding directly to a specific step in those journeys revealed three clear fixes: speeding up mobile ordering, adding seating and WiFi visibility to the About Us page, and improving mobile typography and amenity cues.',
+      highlights: [
+        'Built a local competitor Venn diagram positioning Joe\'s Pizza West End against 10 Williamsport area food options.',
+        'Created three realistic user personas (Liam Johnson, Noah Williams, and Shyla Smith) across mobile and laptop contexts.',
+        'Mapped three complete 7 step customer journeys spanning Awareness, Consideration, and Decision stages.',
+        'Audited Issue 1: clicking Order Online routes mobile visitors to a slow third party portal during checkout.',
+        'Audited Issues 2 and 3: missing dining room and WiFi details on About Us, plus thin hard to read mobile script typography.'
+      ],
+      reflection: 'Doing the research audit on a real local restaurant showed me how helpful personas and journey maps are when they are tied to specific usability issues instead of general guesses. Stepping through the site from three completely different customer perspectives helped me spot problems I would have missed if I had only looked at the homepage once.',
+      credit: 'CREDIT: Sole Leader, UX research, competitor diagram, personas, journey maps, and website audit by Ben Cappel for GD 110.'
+    },
+    superbrowse: {
+      kicker: 'PROJECT 04 // DESKTOP BROWSER UX CONCEPT (IN PROGRESS)',
+      title: 'SuperBrowse',
+      subtitle: 'An ongoing macOS desktop browser concept focused on reducing tab clutter with flexible sidebars, peek previews, and inline search.',
+      role: 'Sole Leader & Designer (Work in Progress)',
+      tools: 'Figma · Desktop UI · Icon Design',
+      scope: 'macOS MacBook Pro 14" · Sidebar Modes · Peek Panel · App Icons',
+      figmaUrl: 'https://www.figma.com/design/XxoHxQZ7J85NBXsnoCEKyj/super-browse-concepts?node-id=0-1&t=o0u74s3uYqebpqYe-1',
+      focus: 'Desktop Ergonomics & Tab Management',
+      protoLabel: 'Open Interactive Prototype ->',
+      breakdownHeading: '03 // INTERFACE MODES & CONCEPT SYSTEM',
+      breakdown: [
+        {
+          label: 'PART 01 // SIDEBAR MODES',
+          title: 'Big Sidebar & Minimal Sidebar',
+          text: 'Gives macOS users two main navigation layouts tailored for a 14 inch MacBook Pro: a full Big Sidebar for organizing active tabs and a compact Minimal Sidebar with hover tab preview tooltips for distraction free reading.'
+        },
+        {
+          label: 'PART 02 // QUICK ACCESS',
+          title: 'Peek Panel & Inline Search',
+          text: 'Includes a left edge Peek Panel that slides out when you hover near the border, paired with built in inline search bars so you can run a quick lookup or check another tab without losing your current page.'
+        },
+        {
+          label: 'PART 03 // SYSTEM POLISH',
+          title: 'Settings & Custom App Icons',
+          text: 'Explores a dedicated Settings window for browser customization alongside four original macOS app icon concepts spanning both light and dark dock appearances.'
+        }
+      ],
+      overview: 'Modern web browsers get cluttered fast when you have dozens of tabs open for classes, research, and everyday browsing. SuperBrowse is my ongoing personal concept for a cleaner macOS browser designed around a 14 inch MacBook Pro display that keeps tabs organized while staying out of the way when you want to focus.',
+      goals: 'My goal is to give desktop users full control over how much screen space their browser chrome takes up. I wanted switching between heavy multitasking and focused reading to feel instant, while keeping quick search and tab identification effortless.',
+      process: 'I designed multiple interactive browser states in Figma so users can toggle between the full Big Sidebar and the collapsed Minimal Sidebar using clean directional controls. To keep Minimal Mode easy to navigate, I added hover tooltips that preview the page title and URL for each collapsed tab. I then designed a slide out Peek Panel triggered from the left edge, inline search inputs right inside the sidebar and peek views, a clean Settings overlay window, and four custom app icon concepts tested in both light and dark styles.',
+      highlights: [
+        'Designed switchable Big Sidebar and Minimal Sidebar layouts proportioned specifically for a 14 inch MacBook Pro screen.',
+        'Added hover tab preview tooltips in Minimal Mode displaying page titles and URLs so collapsed tabs stay easy to recognize.',
+        'Created a left edge Peek Panel so users can glance at navigation and pull out the full sidebar whenever needed.',
+        'Built inline search bars directly into the sidebar and peek panel for fast lookups without leaving the active page.',
+        'Designed a dedicated Settings window and four custom macOS app icon concepts across dark and light themes.'
+      ],
+      reflection: 'Designing a desktop browser concept from scratch has been a great challenge because every interaction needs to feel fast and familiar on macOS. Trying out different sidebar layouts, settings views, and app icon concepts helped me practice thinking about both everyday usability and visual polish at the same time.',
+      credit: 'CREDIT: Sole Leader, concept design, desktop UI layouts, and custom app icons by Ben Cappel in Figma.'
+    }
+  };
+
+  var activeDetailKey = 'pizza';
+
+  window.openProjectDetail = function (key) {
+    var data = PROJECT_DETAILS[key] || PROJECT_DETAILS.pizza;
+    activeDetailKey = PROJECT_DETAILS[key] ? key : 'pizza';
+
+    var kickerEl = document.getElementById('pd-kicker');
+    var titleEl = document.getElementById('pd-title');
+    var subtitleEl = document.getElementById('pd-subtitle');
+    var roleEl = document.getElementById('pd-role');
+    var toolsEl = document.getElementById('pd-tools');
+    var scopeEl = document.getElementById('pd-scope');
+    var focusEl = document.getElementById('pd-focus');
+    var overviewEl = document.getElementById('pd-overview');
+    var goalsEl = document.getElementById('pd-goals');
+    var breakdownHeadingEl = document.getElementById('pd-breakdown-heading');
+    var breakdownGridEl = document.getElementById('pd-breakdown-grid');
+    var processEl = document.getElementById('pd-process');
+    var highlightsEl = document.getElementById('pd-highlights');
+    var reflectionEl = document.getElementById('pd-reflection');
+    var creditEl = document.getElementById('pd-credit');
+    var figmaLinkEl = document.getElementById('pd-figma-link');
+    var protoBtnEl = document.getElementById('pd-open-proto-btn');
+
+    if (kickerEl) kickerEl.textContent = data.kicker;
+    if (titleEl) titleEl.textContent = data.title;
+    if (subtitleEl) subtitleEl.textContent = data.subtitle;
+    if (roleEl) roleEl.textContent = data.role;
+    if (toolsEl) toolsEl.textContent = data.tools;
+    if (scopeEl) scopeEl.textContent = data.scope;
+    if (focusEl) focusEl.textContent = data.focus;
+    if (overviewEl) overviewEl.textContent = data.overview;
+    if (goalsEl) goalsEl.textContent = data.goals;
+    if (breakdownHeadingEl) breakdownHeadingEl.textContent = data.breakdownHeading;
+    if (processEl) processEl.textContent = data.process;
+    if (reflectionEl) reflectionEl.textContent = data.reflection;
+    if (creditEl) creditEl.textContent = data.credit;
+    if (protoBtnEl) protoBtnEl.textContent = data.protoLabel;
+
+    if (breakdownGridEl) {
+      breakdownGridEl.innerHTML = '';
+      (data.breakdown || []).forEach(function (card) {
+        var box = document.createElement('div');
+        box.className = 'p-5 rounded-2xl bg-elevated border border-dashed border-zinc-600/40 space-y-2';
+        var lbl = document.createElement('span');
+        lbl.className = 'font-mono text-[10px] font-bold text-nothing-red tracking-widest uppercase block';
+        lbl.textContent = card.label;
+        var h3 = document.createElement('h3');
+        h3.className = 'font-dot text-xl tracking-wide uppercase';
+        h3.textContent = card.title;
+        var p = document.createElement('p');
+        p.className = 'text-xs text-secondary leading-relaxed';
+        p.textContent = card.text;
+        box.appendChild(lbl);
+        box.appendChild(h3);
+        box.appendChild(p);
+        breakdownGridEl.appendChild(box);
+      });
+    }
+
+    if (highlightsEl) {
+      highlightsEl.innerHTML = '';
+      data.highlights.forEach(function (item) {
+        var li = document.createElement('li');
+        li.textContent = item;
+        highlightsEl.appendChild(li);
+      });
+    }
+
+    if (figmaLinkEl) {
+      if (data.figmaUrl) {
+        figmaLinkEl.href = data.figmaUrl;
+        figmaLinkEl.style.display = 'inline-flex';
+      } else {
+        figmaLinkEl.style.display = 'none';
+      }
+    }
+
+    document.querySelectorAll('.pd-switch-btn').forEach(function (btn) {
+      var isCurrent = btn.getAttribute('data-project-detail') === activeDetailKey;
+      btn.classList.toggle('bg-nothing-red', isCurrent);
+      btn.classList.toggle('text-white', isCurrent);
+      btn.classList.toggle('border-nothing-red', isCurrent);
+      btn.classList.toggle('text-secondary', !isCurrent);
+    });
+
+    if (window.goToPage) window.goToPage('project-detail');
+  };
+
+  document.querySelectorAll('[data-project-detail]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      window.openProjectDetail(btn.getAttribute('data-project-detail'));
+    });
+  });
+
+  var backBtn = document.getElementById('pd-back-btn');
+  if (backBtn) {
+    backBtn.addEventListener('click', function () {
+      if (window.goToPage) window.goToPage('projects', 'all');
+    });
+  }
+
+  var openProtoBtn = document.getElementById('pd-open-proto-btn');
+  if (openProtoBtn) {
+    openProtoBtn.addEventListener('click', function () {
+      if (window.goToPage) window.goToPage('projects', activeDetailKey);
+    });
+  }
+})();
 </script>
 </body>
 </html>

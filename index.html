@@ -113,8 +113,89 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      pointer-events: none;
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      cursor: grab;
+      z-index: 20;
+      will-change: transform;
+    }
+    .hero-typing-stage.is-moved {
+      z-index: 60;
+    }
+    .hero-typing-stage.is-dragging {
+      cursor: grabbing;
+      z-index: 80;
+    }
+    .hero-typing-stage.is-reverting {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-stoplight-revert {
+      position: absolute;
+      left: 9.44%;
+      top: 11.11%;
+      transform: translate(-50%, -50%);
+      width: 16px;
+      height: 16px;
+      padding: 0;
+      border: 0;
+      border-radius: 9999px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .hero-stoplight-revert::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #D71921;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hero-stoplight-revert:hover::before,
+    .hero-typing-stage.is-moved .hero-stoplight-revert::before {
+      transform: scale(1.45);
+      box-shadow: 0 0 8px rgba(215, 25, 33, 0.65);
+    }
+    .hero-revert-icon {
+      position: absolute;
+      font-size: 9px;
+      line-height: 1;
+      font-weight: 700;
+      color: #FFFFFF;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+    }
+    .hero-stoplight-revert:hover .hero-revert-icon,
+    .hero-typing-stage.is-moved .hero-stoplight-revert .hero-revert-icon {
+      opacity: 1;
+    }
+    .hero-revert-tip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 6px);
+      transform: translateX(-50%);
+      padding: 3px 7px;
+      border-radius: 9999px;
+      background: #D71921;
+      color: #FFFFFF;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .hero-stoplight-revert:hover .hero-revert-tip {
+      opacity: 1;
     }
     #hero-typing-canvas {
       width: 100%;
@@ -236,6 +317,7 @@
 .gap-2\.5 { gap: 0.625rem; }
 .gap-3 { gap: 0.75rem; }
 .gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
 .gap-6 { gap: 1.5rem; }
 .gap-8 { gap: 2rem; }
 .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
@@ -412,9 +494,12 @@ h1, h2, h3, p { margin: 0; }
   .md\:w-auto { width: auto; }
   .md\:border-t-0 { border-top-width: 0; }
   .md\:pt-0 { padding-top: 0; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
   .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .lg\:col-span-5 { grid-column: span 5 / span 5; }
   .lg\:col-span-7 { grid-column: span 7 / span 7; }
@@ -950,8 +1035,9 @@ h1, h2, h3, p { margin: 0; }
             <p class="text-base sm:text-lg text-secondary max-w-2xl leading-relaxed">I am a Human-Centered Design and Development student at Penn State focused on UX and UI design. I build interactive Figma prototypes and do user research to make everyday apps and websites simpler to use.</p>
           </div>
           <div class="lg:col-span-5 flex items-center justify-center">
-            <div class="hero-typing-stage" aria-hidden="true">
+            <div class="hero-typing-stage" id="hero-drag-window" title="Drag window to move, click the red dot to revert">
               <canvas id="hero-typing-canvas" width="720" height="540"></canvas>
+              <button type="button" id="hero-window-revert" class="hero-stoplight-revert" title="Revert window position" aria-label="Revert window position"><span class="hero-revert-icon" aria-hidden="true">&#8634;</span><span class="hero-revert-tip">Revert</span></button>
             </div>
           </div>
         </div>
@@ -1188,6 +1274,7 @@ h1, h2, h3, p { margin: 0; }
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" data-project-detail="joes" class="px-4 py-2 rounded-full bg-nothing-red text-white font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition cursor-pointer border-0">Learn More -&gt;</button>
+              <a href="https://drive.google.com/file/d/1QvLDNj8htpkJ6kEk3Vp5MZkrRzXsGrTS/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="figma-link-pill"><span>View Audit PDF -&gt;</span></a>
               <span class="font-mono text-xs px-3.5 py-1.5 rounded-full bg-nothing-red/10 border border-nothing-red/30 text-nothing-red font-bold uppercase">GD 110 MIDTERM · 2/25/26</span>
             </div>
           </div>
@@ -4227,7 +4314,8 @@ h1, h2, h3, p { margin: 0; }
       role: 'Sole Leader & Researcher (Individual Project)',
       tools: 'UX Research · Competitor Mapping · Personas · Journey Mapping',
       scope: 'GD 110 Midterm · 8 Page Study · 3 Personas & Journey Maps',
-      figmaUrl: '',
+      figmaUrl: 'https://drive.google.com/file/d/1QvLDNj8htpkJ6kEk3Vp5MZkrRzXsGrTS/view?usp=drivesdk',
+      docLabel: 'View Audit PDF ->',
       focus: 'Local Restaurant Usability & Customer Journeys',
       protoLabel: 'Open Interactive Research Tabs ->',
       breakdownHeading: '03 // RESEARCH DELIVERABLES & AUDIT FINDINGS',
@@ -4376,6 +4464,10 @@ h1, h2, h3, p { margin: 0; }
     if (figmaLinkEl) {
       if (data.figmaUrl) {
         figmaLinkEl.href = data.figmaUrl;
+        var linkSpan = figmaLinkEl.querySelector('span');
+        if (linkSpan) linkSpan.textContent = data.docLabel || 'View in Figma ->';
+        var linkSvg = figmaLinkEl.querySelector('svg');
+        if (linkSvg) linkSvg.style.display = data.docLabel ? 'none' : 'inline-block';
         figmaLinkEl.style.display = 'inline-flex';
       } else {
         figmaLinkEl.style.display = 'none';
@@ -4411,6 +4503,74 @@ h1, h2, h3, p { margin: 0; }
     openProtoBtn.addEventListener('click', function () {
       if (window.goToPage) window.goToPage('projects', activeDetailKey);
     });
+  }
+
+  // Draggable hero DESIGN window with stoplight revert button
+  var dragWin = document.getElementById('hero-drag-window');
+  var revertBtn = document.getElementById('hero-window-revert');
+  if (dragWin) {
+    var curX = 0;
+    var curY = 0;
+    var startX = 0;
+    var startY = 0;
+    var baseX = 0;
+    var baseY = 0;
+    var dragging = false;
+
+    function applyWindowPos(x, y) {
+      curX = x;
+      curY = y;
+      dragWin.style.transform = 'translate3d(' + x + 'px, ' + y + 'px, 0)';
+      dragWin.classList.toggle('is-moved', Math.abs(x) > 2 || Math.abs(y) > 2);
+    }
+
+    function revertWindow(e) {
+      if (e) e.stopPropagation();
+      dragging = false;
+      dragWin.classList.remove('is-dragging');
+      dragWin.classList.add('is-reverting');
+      applyWindowPos(0, 0);
+      setTimeout(function () {
+        dragWin.classList.remove('is-reverting');
+      }, 380);
+    }
+
+    if (revertBtn) {
+      revertBtn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      revertBtn.addEventListener('click', revertWindow);
+    }
+
+    dragWin.addEventListener('pointerdown', function (e) {
+      if (revertBtn && (e.target === revertBtn || revertBtn.contains(e.target))) return;
+      if (e.button !== undefined && e.button !== 0) return;
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      baseX = curX;
+      baseY = curY;
+      dragWin.classList.remove('is-reverting');
+      dragWin.classList.add('is-dragging');
+      if (dragWin.setPointerCapture) {
+        try { dragWin.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    });
+
+    dragWin.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      applyWindowPos(baseX + (e.clientX - startX), baseY + (e.clientY - startY));
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      dragWin.classList.remove('is-dragging');
+      if (dragWin.releasePointerCapture && e && e.pointerId !== undefined) {
+        try { dragWin.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
+
+    dragWin.addEventListener('pointerup', endDrag);
+    dragWin.addEventListener('pointercancel', endDrag);
   }
 })();
 </script>
